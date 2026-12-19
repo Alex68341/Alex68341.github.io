@@ -1,0 +1,510 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080d19">
+  <meta name="description" content="Alex Web Agency designs and develops professional, responsive websites for businesses, brands and entrepreneurs in Nigeria and worldwide.">
+  <title>Alex Web Agency | Professional Website Design & Development</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #080d19;
+      --surface: #101a2c;
+      --surface2: #14243b;
+      --blue: #55a9ff;
+      --light: #b5dcff;
+      --white: #f5f8ff;
+      --muted: #a4b0c4;
+      --border: rgba(166,213,255,.15);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--white);
+      font-family: "DM Sans", sans-serif;
+      line-height: 1.7;
+    }
+    a { text-decoration: none; color: inherit; }
+    button { font: inherit; }
+    .container { width: min(1120px, 90%); margin: auto; }
+    .section { padding: 100px 0; }
+    .eyebrow {
+      color: var(--light);
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+    }
+    .heading {
+      font: 800 clamp(32px, 5vw, 48px)/1.15 "Manrope", sans-serif;
+      margin: 15px 0;
+    }
+    .intro { color: var(--muted); max-width: 650px; }
+    .gradient {
+      background: linear-gradient(110deg, #fff, #a6d5ff 55%, #55a9ff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(8,13,25,.94);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+    }
+    nav {
+      min-height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .logo {
+      font: 800 23px "Manrope", sans-serif;
+      letter-spacing: -1px;
+    }
+    .logo span { color: var(--blue); }
+    .nav-links { display: flex; align-items: center; gap: 28px; }
+    .nav-links a { font-size: 13px; color: var(--muted); transition: .2s; }
+    .nav-links a:hover { color: var(--light); }
+    .nav-cta { border: 1px solid var(--blue); padding: 10px 17px; border-radius: 5px; }
+    .menu-btn {
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: white;
+      padding: 8px 12px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    /* Hero */
+    .hero {
+      min-height: 690px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 85% 25%, rgba(36,117,201,.22), transparent 42%),
+        radial-gradient(ellipse at 5% 95%, rgba(30,69,130,.16), transparent 40%);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap: 55px;
+      align-items: center;
+      padding: 90px 0;
+    }
+    .hero h1 {
+      font: 800 clamp(43px,6vw,69px)/1.08 "Manrope",sans-serif;
+      letter-spacing: -3px;
+      margin: 22px 0;
+    }
+    .hero-copy { max-width: 570px; color: var(--muted); font-size: 17px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 30px; }
+    .btn {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      padding: 14px 22px;
+      border-radius: 5px;
+      font-weight: 700;
+      font-size: 14px;
+      transition: .25s;
+    }
+    .primary {
+      color: #06101d;
+      background: linear-gradient(120deg,#a6d5ff,#55a9ff);
+    }
+    .primary:hover { transform: translateY(-3px); box-shadow: 0 12px 30px rgba(85,169,255,.25); }
+    .outline { border: 1px solid var(--border); }
+    .outline:hover { border-color: var(--blue); color: var(--light); }
+    .hero-note { margin-top: 22px; font-size: 12px; color: #8291a8; }
+
+    .visual {
+      min-height: 380px;
+      display: grid;
+      place-items: center;
+      position: relative;
+    }
+    .glow {
+      position: absolute;
+      width: 280px;
+      height: 280px;
+      background: rgba(55,145,240,.23);
+      filter: blur(90px);
+      border-radius: 50%;
+    }
+    .screen {
+      width: 100%;
+      max-width: 440px;
+      padding: 12px;
+      position: relative;
+      border: 1px solid rgba(166,213,255,.3);
+      border-radius: 12px;
+      background: linear-gradient(145deg,#1c2b44,#0b1424);
+      box-shadow: 0 30px 80px rgba(0,0,0,.4);
+      transform: perspective(1000px) rotateY(-7deg);
+    }
+    .dots { display: flex; gap: 5px; padding: 7px 5px 13px; }
+    .dots i { width: 7px; height: 7px; background: #6086ad; border-radius: 50%; }
+    .screen-content {
+      min-height: 255px;
+      padding: 30px 22px;
+      border-radius: 6px;
+      background: linear-gradient(110deg,#07101f,#17375b);
+    }
+    .screen-content small { color: var(--light); letter-spacing: 2px; }
+    .screen-content h2 { font: 800 29px/1.2 "Manrope"; margin: 15px 0; }
+    .mock-line { height: 6px; width: 85%; background: #30435d; margin: 9px 0; border-radius: 5px; }
+    .mock-line.short { width: 55%; }
+    .mock-button { height: 25px; width: 95px; background: var(--blue); border-radius: 4px; margin-top: 20px; }
+    .floating {
+      position: absolute;
+      right: -5px;
+      bottom: 15px;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 17px;
+      box-shadow: 0 15px 35px rgba(0,0,0,.3);
+    }
+    .floating strong { display: block; font-size: 13px; }
+    .floating span { font-size: 11px; color: var(--muted); }
+
+    /* Services */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 20px;
+      margin-top: 40px;
+    }
+    .card {
+      padding: 27px;
+      background: linear-gradient(145deg,rgba(20,34,58,.85),rgba(12,21,36,.85));
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      transition: .25s;
+    }
+    .card:hover { transform: translateY(-5px); border-color: rgba(85,169,255,.55); }
+    .icon {
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      color: var(--light);
+      background: rgba(85,169,255,.12);
+      border-radius: 8px;
+      font-size: 21px;
+      margin-bottom: 20px;
+    }
+    .card h3 { font: 700 18px "Manrope"; margin-bottom: 10px; }
+    .card p { font-size: 14px; color: var(--muted); }
+
+    /* About */
+    .about-grid {
+      display: grid;
+      grid-template-columns: .8fr 1.2fr;
+      gap: 60px;
+      align-items: center;
+    }
+    .about-art {
+      min-height: 300px;
+      padding: 35px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      background: radial-gradient(circle at top right,rgba(85,169,255,.2),transparent 55%),var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+    .about-art strong { font: 800 65px "Manrope"; color: var(--light); }
+    .about-art p,.about-copy p { color: var(--muted); }
+    .about-copy p { margin: 14px 0; }
+
+    /* Portfolio */
+    .project {
+      overflow: hidden;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+    }
+    .preview {
+      height: 185px;
+      padding: 18px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(140deg,#18365a,#0c1729);
+    }
+    .preview.store { background: linear-gradient(140deg,#263d38,#101d20); }
+    .preview.realestate { background: linear-gradient(140deg,#493b29,#1c1920); }
+    .preview.school { background: linear-gradient(140deg,#40315c,#15152b); }
+    .preview-window {
+      width: 85%;
+      height: 125px;
+      padding: 15px;
+      background: rgba(5,12,23,.88);
+      border: 1px solid rgba(255,255,255,.2);
+      border-radius: 6px;
+    }
+    .preview-bar { height: 5px; width: 70%; background: var(--blue); border-radius: 4px; margin-bottom: 12px; }
+    .preview-line { height: 5px; width: 90%; background: #50627b; margin: 8px 0; border-radius: 4px; }
+    .preview-line.short { width: 55%; }
+    .project-info { padding: 21px; }
+    .project-info h3 { font: 700 17px "Manrope"; margin-bottom: 7px; }
+    .project-info p { color: var(--muted); font-size: 13px; }
+    .tag { display: inline-block; color: var(--light); background: rgba(85,169,255,.1); padding: 5px 10px; border-radius: 30px; font-size: 10px; margin-top: 14px; }
+    .disclaimer { color: #8291a8; font-size: 12px; margin-top: 20px; }
+
+    /* Process */
+    .process { background: linear-gradient(110deg,rgba(22,49,81,.4),rgba(8,13,25,.2)); border-block: 1px solid var(--border); }
+    .steps { display: grid; grid-template-columns: repeat(4,1fr); gap: 18px; margin-top: 38px; }
+    .step { padding: 23px; border: 1px solid var(--border); border-radius: 8px; background: rgba(16,26,44,.7); }
+    .step-number { color: var(--blue); font: 800 26px "Manrope"; }
+    .step h3 { font: 700 16px "Manrope"; margin: 10px 0; }
+    .step p { color: var(--muted); font-size: 13px; }
+
+    /* Contact */
+    .contact-box {
+      text-align: center;
+      padding: 65px 30px;
+      background: radial-gradient(ellipse at top,rgba(41,113,183,.2),transparent 65%),var(--surface);
+      border: 1px solid rgba(85,169,255,.3);
+      border-radius: 13px;
+    }
+    .contact-box .intro { margin: auto; }
+    .contact-buttons { display: flex; justify-content: center; flex-wrap: wrap; gap: 13px; margin-top: 28px; }
+    .contact-note { color: var(--muted); font-size: 12px; margin-top: 24px; }
+    footer { border-top: 1px solid var(--border); padding: 28px 0; }
+    .footer-inner { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 15px; }
+    footer p { color: #8593a8; font-size: 12px; }
+
+    @media(max-width:850px) {
+      .hero-grid,.about-grid { grid-template-columns: 1fr; }
+      .hero-grid { padding: 70px 0; gap: 30px; }
+      .cards { grid-template-columns: repeat(2,1fr); }
+      .steps { grid-template-columns: repeat(2,1fr); }
+    }
+    @media(max-width:600px) {
+      .section { padding: 75px 0; }
+      .menu-btn { display: block; }
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 78px; left: 0; right: 0;
+        padding: 22px 5%;
+        background: #0c1525;
+        border-bottom: 1px solid var(--border);
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .nav-links.open { display: flex; }
+      .cards,.steps { grid-template-columns: 1fr; }
+      .hero h1 { letter-spacing: -2px; }
+      .screen { transform: none; }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="container">
+    <nav>
+      <a href="#home" class="logo">ALEX<span>.</span></a>
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+      <div class="nav-links" id="navLinks">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#portfolio">Portfolio</a>
+        <a href="#process">Process</a>
+        <a href="#contact" class="nav-cta">Let's Talk</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="home">
+    <div class="container hero-grid">
+      <div>
+        <p class="eyebrow">Alex Web Agency · Web Design & Development</p>
+        <h1>Turning ideas into <span class="gradient">powerful digital experiences.</span></h1>
+        <p class="hero-copy">
+          We design and develop modern websites that help businesses, entrepreneurs and brands stand out, connect with customers and grow online.
+        </p>
+        <div class="actions">
+          <a href="#portfolio" class="btn primary">Explore My Work ↗</a>
+          <a href="#contact" class="btn outline">Start a Project</a>
+        </div>
+        <p class="hero-note">Creative website solutions for Nigeria and the world.</p>
+      </div>
+
+      <div class="visual">
+        <div class="glow"></div>
+        <div class="screen">
+          <div class="dots"><i></i><i></i><i></i></div>
+          <div class="screen-content">
+            <small>YOUR NEXT DIGITAL EXPERIENCE</small>
+            <h2>Make your brand impossible to ignore.</h2>
+            <div class="mock-line"></div>
+            <div class="mock-line short"></div>
+            <div class="mock-button"></div>
+          </div>
+        </div>
+        <div class="floating">
+          <strong>Design with purpose.</strong>
+          <span>Development with direction.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="about">
+    <div class="container about-grid">
+      <div class="about-art">
+        <strong>A.</strong>
+        <p>Creative ideas. Strategic design. Digital solutions.</p>
+      </div>
+      <div class="about-copy">
+        <p class="eyebrow">Who We Are</p>
+        <h2 class="heading">Your vision deserves a powerful online presence.</h2>
+        <p>
+          Alex Web Agency focuses on designing and developing professional websites for businesses, individuals and growing brands.
+        </p>
+        <p>
+          Every project deserves a thoughtful approach. We aim to combine attractive design, intuitive navigation, responsive layouts and useful functionality.
+        </p>
+        <p>
+          From a simple personal portfolio to a complete business website or online store, the goal is to create a digital experience that reflects your vision.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="services">
+    <div class="container">
+      <p class="eyebrow">Our Services</p>
+      <h2 class="heading">Web solutions for every kind of business.</h2>
+      <p class="intro">Whatever your idea, we can help you create a professional digital presence suited to your needs.</p>
+
+      <div class="cards">
+        <article class="card"><div class="icon">✦</div><h3>Business Websites</h3><p>Professional company websites, corporate profiles and service-business websites.</p></article>
+        <article class="card"><div class="icon">◇</div><h3>E-commerce Websites</h3><p>Online shops, product catalogues and shopping experiences for retail brands.</p></article>
+        <article class="card"><div class="icon">⌘</div><h3>Portfolio Websites</h3><p>Personal websites for freelancers, creatives, professionals and entrepreneurs.</p></article>
+        <article class="card"><div class="icon">⌂</div><h3>Real Estate Websites</h3><p>Property showcases, estate agency websites and property listing experiences.</p></article>
+        <article class="card"><div class="icon">▤</div><h3>School & Education Websites</h3><p>Websites for schools, academies, tutors and educational organisations.</p></article>
+        <article class="card"><div class="icon">◎</div><h3>Restaurant Websites</h3><p>Digital menus, restaurant information and online enquiry experiences.</p></article>
+        <article class="card"><div class="icon">↗</div><h3>Landing Pages</h3><p>Focused pages for campaigns, product launches, services and promotions.</p></article>
+        <article class="card"><div class="icon">✧</div><h3>Website Redesign</h3><p>Modernise outdated websites with improved presentation and usability.</p></article>
+        <article class="card"><div class="icon">⚙</div><h3>Custom Web Development</h3><p>Tailored website features and digital solutions based on project requirements.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="portfolio">
+    <div class="container">
+      <p class="eyebrow">Portfolio Preview</p>
+      <h2 class="heading">Different ideas. Different digital experiences.</h2>
+      <p class="intro">Explore the types of websites Alex Web Agency can create for different industries.</p>
+
+      <div class="cards">
+        <article class="project">
+          <div class="preview"><div class="preview-window"><div class="preview-bar"></div><div class="preview-line"></div><div class="preview-line short"></div><div class="preview-line"></div></div></div>
+          <div class="project-info"><h3>Corporate Business Website</h3><p>A clean professional website for a growing company.</p><span class="tag">Business · Concept Project</span></div>
+        </article>
+        <article class="project">
+          <div class="preview store"><div class="preview-window"><div class="preview-bar"></div><div class="preview-line short"></div><div class="preview-line"></div><div class="preview-line short"></div></div></div>
+          <div class="project-info"><h3>Online Shopping Experience</h3><p>A modern online store concept for a retail brand.</p><span class="tag">E-commerce · Concept Project</span></div>
+        </article>
+        <article class="project">
+          <div class="preview realestate"><div class="preview-window"><div class="preview-bar"></div><div class="preview-line"></div><div class="preview-line short"></div><div class="preview-line"></div></div></div>
+          <div class="project-info"><h3>Real Estate Website</h3><p>A property showcase and listing website concept.</p><span class="tag">Real Estate · Concept Project</span></div>
+        </article>
+        <article class="project">
+          <div class="preview school"><div class="preview-window"><div class="preview-bar"></div><div class="preview-line short"></div><div class="preview-line"></div><div class="preview-line"></div></div></div>
+          <div class="project-info"><h3>Education Website</h3><p>A modern online presence for a school or academy.</p><span class="tag">Education · Concept Project</span></div>
+        </article>
+        <article class="project">
+          <div class="preview"><div class="preview-window"><div class="preview-bar"></div><div class="preview-line"></div><div class="preview-line short"></div><div class="preview-line"></div></div></div>
+          <div class="project-info"><h3>Personal Portfolio</h3><p>A professional portfolio for a creative professional.</p><span class="tag">Portfolio · Concept Project</span></div>
+        </article>
+        <article class="project">
+          <div class="preview store"><div class="preview-window"><div class="preview-bar"></div><div class="preview-line"></div><div class="preview-line short"></div><div class="preview-line"></div></div></div>
+          <div class="project-info"><h3>Restaurant Website</h3><p>A digital experience for a restaurant or food brand.</p><span class="tag">Hospitality · Concept Project</span></div>
+        </article>
+      </div>
+      <p class="disclaimer">These are illustrative portfolio concepts, not completed client projects. We will replace them with real screenshots and project links as your work develops.</p>
+    </div>
+  </section>
+
+  <section class="section process" id="process">
+    <div class="container">
+      <p class="eyebrow">How We Work</p>
+      <h2 class="heading">From your idea to your website.</h2>
+      <p class="intro">A simple, organised process designed to keep every project moving in the right direction.</p>
+      <div class="steps">
+        <article class="step"><span class="step-number">01</span><h3>Discovery</h3><p>We discuss your business, goals, audience and website requirements.</p></article>
+        <article class="step"><span class="step-number">02</span><h3>Design</h3><p>We plan the structure, appearance and experience of your website.</p></article>
+        <article class="step"><span class="step-number">03</span><h3>Development</h3><p>We build the website and make it responsive across devices.</p></article>
+        <article class="step"><span class="step-number">04</span><h3>Launch</h3><p>After review and approval, we prepare your website for launch.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="contact">
+    <div class="container">
+      <div class="contact-box">
+        <p class="eyebrow">Let's Create Something Great</p>
+        <h2 class="heading">Have an idea? Let's make it happen.</h2>
+        <p class="intro">Whether you're starting a new business, refreshing your brand or building your next big idea, let's discuss your project.</p>
+        <div class="contact-buttons">
+          <a class="btn primary" href="https://wa.me/2348137003538?text=Hello%20Alex%20Web%20Agency%2C%20I%20would%20like%20to%20discuss%20a%20website%20project." target="_blank" rel="noopener">WhatsApp 1 ↗</a>
+          <a class="btn outline" href="https://wa.me/2348133800940?text=Hello%20Alex%20Web%20Agency%2C%20I%20would%20like%20to%20discuss%20a%20website%20project." target="_blank" rel="noopener">WhatsApp 2 ↗</a>
+          <a class="btn outline" href="tel:+2348137003538">Call 1</a>
+          <a class="btn outline" href="tel:+2348133800940">Call 2</a>
+        </div>
+        <p class="contact-note">WhatsApp voice calls are available through either WhatsApp chat. Email contact can be added when your address is ready.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container footer-inner">
+    <a href="#home" class="logo">ALEX<span>.</span></a>
+    <p>© <span id="year"></span> Alex Web Agency. All rights reserved.</p>
+    <p>Web Design · Development · Digital Experiences</p>
+  </div>
+</footer>
+
+<script>
+  const menuBtn = document.getElementById("menuBtn");
+  const navLinks = document.getElementById("navLinks");
+
+  menuBtn.addEventListener("click", () => {
+    navLinks.classList.toggle("open");
+  });
+
+  navLinks.querySelectorAll("a").forEach(link => {
+    link.addEventListener("click", () => navLinks.classList.remove("open"));
+  });
+
+  document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
